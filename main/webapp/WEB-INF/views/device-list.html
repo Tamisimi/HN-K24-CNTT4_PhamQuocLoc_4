@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Device Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-3">
+
+    <div class="header text-center mb-3">
+        <h2>Device Management</h2>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>STT</th>
+            <th>DeviceName</th>
+            <th>Brand</th>
+            <th>Price</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="device, status : ${devices}">
+            <td th:text="${status.count}"></td>
+            <td th:text="${device.deviceName}"></td>
+            <td th:text="${device.brand}"></td>
+            <td th:text="${device.price}"></td>
+            <td>
+                <a th:href="@{/devices/edit/{id}(id=${device.id})}" class="btn btn-sm btn-primary">Sửa</a>
+                <a th:href="@{/devices/delete/{id}(id=${device.id})}"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Bạn có chắc chắn muốn xóa thiết bị này?');">Xóa</a>
+            </td>
+        </tr>
+        <tr th:if="${devices.isEmpty()}">
+            <td colspan="6" class="text-center text-warning py-4">
+                Chưa có thiết bị nào trong kho
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
